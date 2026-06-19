@@ -1,0 +1,42 @@
+{
+  "resources": [
+    {
+      "id": "ontrack-telemetry-ingestion-db",
+      "type": "AWS::RDS::DBInstance",
+      "tags": {
+        "Project": "ON!Track",
+        "Service": "TelemetryIngestion"
+      },
+      "metrics": {
+        "instance_class": "db.m5.4xlarge",
+        "cpu_utilization_percent": 2.5,
+        "storage_encrypted": false
+      }
+    },
+    {
+      "id": "ontrack-asset-images-bucket",
+      "type": "AWS::S3::Bucket",
+      "tags": {
+        "Project": "ON!Track",
+        "Service": "AssetStorage"
+      },
+      "config": {
+        "public_access_block": false,
+        "encryption_enabled": false
+      }
+    },
+    {
+      "id": "ontrack-api-gateway-ec2",
+      "type": "AWS::EC2::Instance",
+      "tags": {
+        "Project": "ON!Track",
+        "Service": "ApiGateway"
+      },
+      "metrics": {
+        "instance_type": "c5.2xlarge",
+        "architecture": "x86_64",
+        "cpu_utilization_percent": 15.0
+      }
+    }
+  ]
+}
